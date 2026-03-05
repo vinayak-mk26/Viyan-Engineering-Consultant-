@@ -1,609 +1,308 @@
- (cd "$(git rev-parse --show-toplevel)" && git apply --3way <<'EOF' 
-diff --git a/index (3).html b/index (3).html
-index 461495b382a41be039cebe151d3919aa311856c8..4ed46c62c4771633ae8ac7202a92e9012a003e42 100644
---- a/index (3).html	
-+++ b/index (3).html	
-@@ -1,622 +1,307 @@
-- (cd "$(git rev-parse --show-toplevel)" && git apply --3way <<'EOF' 
--diff --git a/index (3).html b/index (3).html
--index 7d9fa04b8b3fa6d20502b02a8f3f8744794242c5..3d49964183aa8e8420ec1cb39607319a33d851fe 100644
----- a/index (3).html	
--+++ b/index (3).html	
--@@ -1,299 +1,449 @@
-- <!DOCTYPE html>
-- <html lang="en">
-- <head>
--   <meta charset="UTF-8" />
---  <title>Vinayak Madhukar Kadam | BIM Engineer</title>
--   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
---
--+  <meta name="description" content="Viyan Consulting Engineers offers BIM, structural detailing, precast solutions, and project coordination services." />
--+  <title>Viyan Consulting Engineers | BIM, Structural & Project Coordination</title>
--   <style>
--+    :root {
--+      --primary: #0f3d66;
--+      --primary-dark: #0c2f4f;
--+      --accent: #f59e0b;
--+      --soft: #f5f9ff;
--+      --text: #1f2937;
--+      --muted: #475569;
--+      --white: #ffffff;
--+    }
--+
--     * {
--+      box-sizing: border-box;
--       margin: 0;
--       padding: 0;
---      box-sizing: border-box;
--       font-family: "Segoe UI", Arial, sans-serif;
--     }
-- 
--+    html {
--+      scroll-behavior: smooth;
--+    }
--+
--     body {
---      color: #1f2937;
---      background-color: #f8fafc; /* soft general background */
--+      line-height: 1.6;
--+      color: var(--text);
--+      background: linear-gradient(180deg, #ecf4ff 0%, #ffffff 40%, #f9fbff 100%);
--+    }
--+
--+    a {
--+      color: inherit;
--     }
-- 
--     .container {
---      max-width: 1400px;
---      margin: auto;
---      padding: 30px;
--+      width: min(1150px, 92%);
--+      margin: 0 auto;
--     }
-- 
---    .card {
---      background: rgba(255,192,203,0.15); /* faint pinkish background */
---      backdrop-filter: blur(5px);
---      border-radius: 14px;
---      padding: 24px;
---      margin-bottom: 24px;
---      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
--+    .top-nav {
--+      position: sticky;
--+      top: 0;
--+      z-index: 1000;
--+      background: rgba(12, 47, 79, 0.96);
--+      color: var(--white);
--+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
--+    }
--+
--+    .nav-content {
--+      display: flex;
--+      justify-content: space-between;
--+      align-items: center;
--+      gap: 16px;
--+      padding: 12px 0;
--+      flex-wrap: wrap;
--+    }
--+
--+    .brand {
--+      font-weight: 700;
--+      letter-spacing: 0.4px;
--+    }
--+
--+    .nav-links {
--+      display: flex;
--+      gap: 14px;
--+      list-style: none;
--+      font-size: 0.95rem;
--+      color: #dbeafe;
--+      flex-wrap: wrap;
--+    }
--+
--+    .nav-links a {
--+      text-decoration: none;
--+      padding: 4px 6px;
--+      border-radius: 6px;
--+    }
--+
--+    .nav-links a:hover {
--+      background: rgba(255, 255, 255, 0.16);
--+      color: var(--white);
--     }
-- 
---    /* ===== HEADER ===== */
--     header {
--+      background: linear-gradient(rgba(15, 61, 102, 0.85), rgba(15, 61, 102, 0.85)),
--+        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80") center/cover;
--+      color: var(--white);
--+      padding: 88px 0;
--       text-align: center;
---      padding: 60px 20px;
---      position: relative;
---      background-color: #dbeafe; /* faint light blue */
---      color: #2c003e; /* dark violet/black text */
---      border-radius: 14px;
--     }
-- 
---    header h1 {
---      font-size: 44px;
---      color: #2c003e;
--+    .quote {
--+      font-size: 1.08rem;
--+      margin-bottom: 12px;
--+      color: #fef3c7;
--+      font-style: italic;
--     }
-- 
---    header h2 {
---      font-size: 22px;
---      margin-top: 8px;
---      font-weight: 500;
---      color: #2c003e;
--+    h1 {
--+      font-size: clamp(2rem, 5vw, 3.25rem);
--+      margin-bottom: 10px;
--+      letter-spacing: 0.4px;
--     }
-- 
---    header p {
---      margin-top: 12px;
---      font-size: 16px;
---      color: #2c003e;
--+    .tagline {
--+      font-size: 1.08rem;
--+      max-width: 840px;
--+      margin: 0 auto;
--+      color: #e5edf6;
--     }
-- 
---    .header-links {
--+    .hero-actions {
--       margin-top: 20px;
--+      display: flex;
--+      justify-content: center;
--+      gap: 12px;
--+      flex-wrap: wrap;
--     }
-- 
---    .header-links a {
--+    .btn {
--       display: inline-block;
--       text-decoration: none;
---      padding: 10px 20px;
---      margin: 6px;
---      border-radius: 22px;
---      background: rgba(15,23,42,0.85);
---      color: #fff;
---      font-size: 14px;
--+      border-radius: 999px;
--+      padding: 10px 18px;
--       font-weight: 600;
--+      font-size: 0.95rem;
--     }
-- 
---    /* ===== FLOATING BUTTONS ===== */
---    .floating-links {
---      position: fixed;
---      right: 20px;
---      top: 40%;
---      display: none;
---      flex-direction: column;
---      gap: 10px;
---      z-index: 999;
--+    .btn-primary {
--+      background: var(--accent);
--+      color: #111827;
--     }
-- 
---    .floating-links a {
---      text-decoration: none;
---      padding: 10px 16px;
---      background: rgba(15,23,42,0.9);
---      color: white;
---      border-radius: 10px;
---      font-size: 13px;
---      font-weight: 600;
---      text-align: center;
--+    .btn-secondary {
--+      background: rgba(255, 255, 255, 0.18);
--+      color: var(--white);
--+      border: 1px solid rgba(255, 255, 255, 0.35);
--+    }
--+
--+    section {
--+      padding: 48px 0;
--+    }
--+
--+    .card {
--+      background: var(--white);
--+      border-radius: 14px;
--+      padding: 28px;
--+      box-shadow: 0 12px 28px rgba(15, 61, 102, 0.08);
--     }
-- 
---    h3 {
--+    .section-title {
--+      color: var(--primary);
--+      margin-bottom: 16px;
--+      font-size: 1.72rem;
--+    }
--+
--+    .lead {
--+      color: var(--muted);
--       margin-bottom: 12px;
---      padding-bottom: 6px;
---      border-bottom: 2px solid #cbd5f5;
---      color: #0f172a;
--     }
-- 
---    .grid {
--+    .two-col {
--       display: grid;
---      grid-template-columns: 1fr 2fr;
---      gap: 24px;
--+      grid-template-columns: repeat(2, minmax(0, 1fr));
--+      gap: 20px;
--     }
-- 
---    ul {
---      padding-left: 20px;
--+    .pill-list {
--+      list-style: none;
--+      display: grid;
--+      gap: 10px;
--     }
-- 
---    ul li {
---      margin-bottom: 8px;
---      line-height: 1.6;
--+    .pill-list li {
--+      background: var(--soft);
--+      border-left: 4px solid var(--accent);
--+      padding: 10px 14px;
--+      border-radius: 8px;
--     }
-- 
---    /* ===== MOBILE ===== */
---    @media (max-width: 768px) {
---      .container {
---        padding: 16px;
---      }
--+    .experience-grid {
--+      display: grid;
--+      grid-template-columns: repeat(2, minmax(0, 1fr));
--+      gap: 18px;
--+      margin-top: 16px;
--+    }
-- 
---      header {
---        padding: 40px 16px;
---      }
--+    .experience-item {
--+      border: 1px solid #e2e8f0;
--+      border-radius: 12px;
--+      padding: 16px;
--+      background: #fdfefe;
--+    }
-- 
---      header h1 {
---        font-size: 32px;
---      }
--+    .experience-item h3 {
--+      color: var(--primary-dark);
--+      margin-bottom: 6px;
--+      font-size: 1.08rem;
--+    }
-- 
---      header h2 {
---        font-size: 18px;
---      }
--+    .duration {
--+      color: #64748b;
--+      font-size: 0.92rem;
--+      margin-bottom: 10px;
--+      display: inline-block;
--+    }
-- 
---      .header-links a {
---        display: block;
---        width: 100%;
---        margin: 8px 0;
---      }
--+    .image-grid {
--+      margin-top: 22px;
--+      display: grid;
--+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
--+      gap: 16px;
--+    }
-- 
---      .grid {
--+    .image-grid figure {
--+      border-radius: 12px;
--+      overflow: hidden;
--+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
--+      background: var(--white);
--+    }
--+
--+    .image-grid img {
--+      width: 100%;
--+      height: 190px;
--+      object-fit: cover;
--+      display: block;
--+    }
--+
--+    .image-grid figcaption {
--+      font-size: 0.9rem;
--+      color: #334155;
--+      padding: 10px 12px;
--+    }
--+
--+    .contact {
--+      background: var(--primary);
--+      color: var(--white);
--+      text-align: center;
--+      border-radius: 16px;
--+      padding: 36px 24px;
--+    }
--+
--+    .contact p {
--+      margin-bottom: 8px;
--+    }
--+
--+    footer {
--+      text-align: center;
--+      padding: 28px 12px 42px;
--+      color: #334155;
--+      font-style: italic;
--+      font-weight: 600;
--+    }
--+
--+    @media (max-width: 820px) {
--+      .two-col,
--+      .experience-grid {
--         grid-template-columns: 1fr;
--       }
-- 
---      .floating-links {
---        right: 10px;
--+      header {
--+        padding: 62px 0;
--+      }
--+
--+      section {
--+        padding: 38px 0;
--       }
--     }
--   </style>
-- </head>
---
-- <body>
---
---  <!-- FLOATING LINKS -->
---  <div class="floating-links" id="floatingLinks">
---    <a href="https://drive.google.com/file/d/1t_0I5vWDKq7X9x3N2NxLvHsoaIbY11wi/view" target="_blank">See Portfolio</a>
---    <a href="https://www.linkedin.com/in/vinayakkadam26" target="_blank">See LinkedIn</a>
---  </div>
---
---  <!-- HEADER -->
---  <header class="card container" id="mainHeader">
---    <h1>Vinayak Madhukar Kadam</h1>
---    <h2>BIM Engineer | Structural • Precast • Infrastructure</h2>
---    <p>📞 9370441367 | 📧 vinayak.mk@outlook.com</p>
---
---    <div class="header-links">
---      <a href="https://drive.google.com/file/d/1t_0I5vWDKq7X9x3N2NxLvHsoaIbY11wi/view" target="_blank">See Portfolio</a>
---      <a href="https://www.linkedin.com/in/vinayakkadam26" target="_blank">See LinkedIn</a>
--+  <nav class="top-nav">
--+    <div class="container nav-content">
--+      <p class="brand">Viyan Consulting Engineers</p>
--+      <ul class="nav-links">
--+        <li><a href="#vision">Vision & Mission</a></li>
--+        <li><a href="#goals">Goals</a></li>
--+        <li><a href="#ceo">CEO</a></li>
--+        <li><a href="#experience">Experience</a></li>
--+        <li><a href="#freelance">Freelancing</a></li>
--+        <li><a href="#contact">Contact</a></li>
--+      </ul>
--+    </div>
--+  </nav>
--+
--+  <header>
--+    <div class="container">
--+      <p class="quote">“Positive thinking builds positive structures — every great project starts with the right mindset.”</p>
--+      <h1>Viyan Consulting Engineers</h1>
--+      <p class="tagline">Engineering consultancy focused on BIM excellence, structural detailing, project coordination, and practical site-driven solutions.</p>
--+      <div class="hero-actions">
--+        <a class="btn btn-primary" href="#contact">Connect With Us</a>
--+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/vinayakkadam26" target="_blank" rel="noopener">LinkedIn Profile</a>
--+      </div>
--     </div>
--   </header>
-- 
---  <div class="container">
---
---    <!-- ABOUT ME -->
---    <section class="card">
---      <h3>About Me</h3>
---      <p>
---        Motivated and detail-oriented BIM Engineer with experience in Structural,
---        MEP, and Precast BIM modeling. Skilled in delivering accurate 3D BIM models,
---        coordinated drawings, and ISO 19650 compliant documentation for infrastructure
---        and building projects.
---      </p>
---    </section>
---
---    <!-- SKILLS + EXPERIENCE -->
---    <section class="grid">
---
---      <!-- LEFT -->
---      <div>
---        <div class="card">
---          <h3>Software Skills</h3>
---          <ul>
---            <li>Autodesk Revit (Structure & BIM)</li>
---            <li>AutoCAD</li>
---            <li>Navisworks</li>
---            <li>Tekla Structures</li>
---            <li>BIM 360 / CDE</li>
---            <li>Civil 3D</li>
---            <li>STAAD Pro</li>
---            <li>Bluebeam Revu</li>
---          </ul>
---        </div>
---
---        <div class="card">
---          <h3>Education</h3>
---          <strong>Bachelor of Civil Engineering</strong><br />
---          JSPM Narhe Technical Campus, Pune (2020 – 2023)
---          <p style="margin-top:8px;">
---            <strong>Final Year Project:</strong> Developing Biofilter using Algae & Slaked Lime for Air Pollution Control
---          </p>
--+  <main class="container">
--+    <section id="vision">
--+      <div class="card">
--+        <h2 class="section-title">Vision & Mission</h2>
--+        <div class="two-col">
--+          <div>
--+            <h3>Our Vision</h3>
--+            <p class="lead">To become a trusted engineering consulting partner known for technical accuracy, ethical practices, and measurable value in building and infrastructure projects.</p>
--+            <p class="lead">We believe strong engineering decisions create long-term safety, efficiency, and growth for clients and communities.</p>
--+          </div>
--+          <div>
--+            <h3>Our Mission</h3>
--+            <ul class="pill-list">
--+              <li>Deliver technically sound and sustainable engineering outputs for each project phase.</li>
--+              <li>Support clients with practical, cost-effective, and time-bound planning and execution.</li>
--+              <li>Adopt digital workflows and BIM standards to reduce rework and improve collaboration.</li>
--+            </ul>
--+          </div>
--         </div>
--       </div>
--+    </section>
-- 
---      <!-- RIGHT -->
--+    <section id="goals">
--       <div class="card">
---        <h3>Professional Experience</h3>
---
---        <strong>Revit Modeler – Precision Precast Solution, Pune</strong><br />
---        September 2025 – Present
---        <ul>
---          <li>Prepared precast shop drawings with reinforcement and connection details.</li>
---          <li>Produced sections, elevations, and technical drawings.</li>
---          <li>Ensured compliance with standards and client requirements.</li>
---          <li>Maintained drawing accuracy and version control.</li>
---        </ul>
---
---        <br />
---
---        <strong>Senior Project Engineer – Noren Tech, Pune</strong><br />
---        April 2024 – September 2025
---        <ul>
---          <li>Managed structural and MEP BIM models using Revit.</li>
---          <li>Performed clash detection and coordination using Navisworks.</li>
---          <li>Prepared construction-ready drawings from coordinated models.</li>
---          <li>Worked on Jakarta Metro Line infrastructure project.</li>
---        </ul>
---
---        <br />
---
---        <strong>Professional Trainee – Novatr (Jakarta Metro Line – Infrastructure BIM)</strong>
---        <ul>
---          <li>Developed structural BIM models using Autodesk Revit.</li>
---          <li>Coordinated architectural, structural, and MEP models.</li>
---          <li>Performed clash detection and constructability analysis.</li>
---          <li>Worked in Common Data Environment (CDE) workflows.</li>
---          <li>Delivered LOD 300–400 models and drawings.</li>
--+        <h2 class="section-title">Company Goals</h2>
--+        <ul class="pill-list">
--+          <li>Scale consulting services across structural design support, precast detailing, and BIM coordination.</li>
--+          <li>Deliver high-quality drawings, reports, and model outputs with strict quality checks.</li>
--+          <li>Build long-term relationships through transparent communication and reliable delivery.</li>
--+          <li>Continuously upskill and integrate modern tools for smarter engineering decisions.</li>
--         </ul>
--       </div>
---
--     </section>
-- 
---    <!-- PROJECTS -->
---    <section class="card">
---      <h3>Projects</h3>
---
---      <strong>Jakarta Metro Line – Infrastructure BIM</strong>
---      <ul>
---        <li>Structural BIM modeling using Revit</li>
---        <li>Coordination with architectural & MEP models</li>
---        <li>Clash detection and issue resolution</li>
---        <li>LOD 300–400 models and drawings</li>
---      </ul>
--+    <section id="ceo">
--+      <div class="card">
--+        <h2 class="section-title">About the CEO</h2>
--+        <p class="lead"><strong>Name:</strong> Vinayak Madhukar Kadam, Founder & CEO — Viyan Consulting Engineers.</p>
--+        <p class="lead"><strong>Education:</strong> Bachelor of Civil Engineering, JSPM Narhe Technical Campus, Pune (2020 – 2023).</p>
--+        <p class="lead"><strong>Ideology:</strong> “Engineering is not only about drawings and models, it is about responsibility, safety, and impact.”</p>
--+        <p class="lead"><strong>Good Thoughts (in short):</strong> Stay disciplined. Keep learning. Deliver with integrity.</p>
--+        <p><strong>Experience (in short):</strong> 3+ years of experience in BIM-based structural and MEP coordination, precast detailing, and project documentation for infrastructure and building projects.</p>
--+      </div>
--+    </section>
-- 
---      <br />
--+    <section id="experience">
--+      <div class="card">
--+        <h2 class="section-title">Detailed Professional Experience</h2>
--+        <p class="lead">Core roles, responsibilities, and key projects handled across professional assignments:</p>
--+
--+        <div class="experience-grid">
--+          <article class="experience-item">
--+            <h3>Revit Modeler — Precision Precast Solution, Pune</h3>
--+            <span class="duration">September 2025 – Present</span>
--+            <ul class="pill-list">
--+              <li>Developed precast shop drawings with reinforcement and connection details.</li>
--+              <li>Created production-ready sections, elevations, and element schedules.</li>
--+              <li>Maintained model/drawing accuracy with revision control and quality checks.</li>
--+            </ul>
--+          </article>
--+
--+          <article class="experience-item">
--+            <h3>Senior Project Engineer — Noren Tech, Pune</h3>
--+            <span class="duration">April 2024 – September 2025</span>
--+            <ul class="pill-list">
--+              <li>Managed structural and MEP BIM coordination using Revit and Navisworks.</li>
--+              <li>Performed clash detection, design reviews, and issue-resolution tracking.</li>
--+              <li>Supported Jakarta Metro Line deliverables with construction-ready drawings.</li>
--+            </ul>
--+          </article>
--+
--+          <article class="experience-item">
--+            <h3>Professional Trainee — Novatr</h3>
--+            <span class="duration">Infrastructure BIM Program</span>
--+            <ul class="pill-list">
--+              <li>Worked on structural BIM models aligned with LOD 300–400 standards.</li>
--+              <li>Coordinated architecture, structural, and MEP models in CDE workflows.</li>
--+              <li>Delivered coordinated model views for constructability and documentation.</li>
--+            </ul>
--+          </article>
--+
--+          <article class="experience-item">
--+            <h3>Role & Responsibilities Summary</h3>
--+            <span class="duration">Project Lifecycle Focus</span>
--+            <ul class="pill-list">
--+              <li>Technical drawing/model development, review, and quality assurance.</li>
--+              <li>Cross-functional coordination with consultants, designers, and site teams.</li>
--+              <li>Planning documentation and execution support as per deadlines and standards.</li>
--+            </ul>
--+          </article>
--+        </div>
-- 
---      <strong>Precast Building Project – Pune</strong>
---      <ul>
---        <li>Precast element modeling and detailing</li>
---        <li>Shop drawings with reinforcement details</li>
---        <li>Coordination with site and design team</li>
---      </ul>
--+        <div class="image-grid">
--+          <figure>
--+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1100&q=80" alt="Construction project site activity" />
--+            <figcaption>Site execution support and
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Viyan Consulting Engineers - BIM, structural detailing, project coordination and engineering consulting services." />
+  <title>Viyan Consulting Engineers</title>
+  <style>
+    :root {
+      --primary: #0f3d66;
+      --dark: #08263f;
+      --accent: #f59e0b;
+      --bg: #f4f8ff;
+      --text: #1f2937;
+      --muted: #475569;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #eaf2ff 0%, #ffffff 45%, #f8fbff 100%);
+      line-height: 1.6;
+    }
+
+    .container { width: min(1150px, 92%); margin: 0 auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 38, 63, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+      color: #e2e8f0;
+    }
+
+    .brand { font-size: 1rem; font-weight: 700; letter-spacing: 0.4px; color: var(--white); }
+    .nav ul { display: flex; flex-wrap: wrap; list-style: none; gap: 12px; }
+    .nav a { color: #dbeafe; text-decoration: none; padding: 4px 8px; border-radius: 6px; }
+    .nav a:hover { background: rgba(255, 255, 255, 0.16); color: var(--white); }
+
+    header {
+      color: var(--white);
+      background:
+        linear-gradient(rgba(15, 61, 102, 0.86), rgba(15, 61, 102, 0.86)),
+        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80") center/cover;
+      padding: 88px 0;
+      text-align: center;
+    }
+
+    .quote { color: #fde68a; font-style: italic; margin-bottom: 8px; }
+    h1 { font-size: clamp(2rem, 5vw, 3.1rem); margin-bottom: 10px; }
+    .subtitle { max-width: 840px; margin: 0 auto; color: #e2e8f0; }
+
+    .btns { margin-top: 18px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-primary { background: var(--accent); color: #111827; }
+    .btn-secondary { border: 1px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.12); color: var(--white); }
+
+    section { padding: 44px 0; }
+    .card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 12px 28px rgba(15, 61, 102, 0.08);
+    }
+
+    .section-title { color: var(--primary); margin-bottom: 14px; font-size: 1.7rem; }
+    .lead { color: var(--muted); margin-bottom: 12px; }
+
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+
+    .pill-list { list-style: none; display: grid; gap: 10px; }
+    .pill-list li {
+      background: #f6faff;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+
+    .exp-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 12px; }
+    .exp-item { border: 1px solid #dbe6f5; border-radius: 12px; padding: 16px; background: #fcfdff; }
+    .exp-item h3 { color: var(--dark); margin-bottom: 4px; font-size: 1.02rem; }
+    .duration { font-size: 0.9rem; color: #64748b; margin-bottom: 8px; display: inline-block; }
+
+    .image-grid { margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .image-grid figure { border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,0.08); background: var(--white); }
+    .image-grid img { width: 100%; height: 180px; object-fit: cover; display: block; }
+    .image-grid figcaption { padding: 9px 11px; font-size: 0.9rem; color: #334155; }
+
+    .contact {
+      background: linear-gradient(135deg, var(--primary), #14588f);
+      color: var(--white);
+      border-radius: 15px;
+      text-align: center;
+      padding: 34px 24px;
+    }
+
+    .contact a { color: #fde68a; }
+
+    footer {
+      text-align: center;
+      padding: 26px 12px 38px;
+      color: #334155;
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    @media (max-width: 850px) {
+      .two-col, .exp-grid { grid-template-columns: 1fr; }
+      header { padding: 64px 0; }
+      section { padding: 34px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <nav class="container nav">
+      <p class="brand">Viyan Consulting Engineers</p>
+      <ul>
+        <li><a href="#vision">Vision</a></li>
+        <li><a href="#goals">Goals</a></li>
+        <li><a href="#ceo">CEO</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#freelancing">Freelancing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <header>
+    <div class="container">
+      <p class="quote">“Great structures begin with positive thoughts, precise planning, and disciplined execution.”</p>
+      <h1>Viyan Consulting Engineers</h1>
+      <p class="subtitle">Professional consulting services in BIM modeling, structural and precast detailing, project coordination, and documentation for building and infrastructure projects.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#contact">Connect with Us</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/vinayakkadam26" target="_blank" rel="noopener">View LinkedIn Profile</a>
+              <a class="btn btn-secondary" href="https://drive.google.com/file/d/1ADgPhcKjJrmnoSknu6HMtR0DpLN3UKDP/view?usp=drivesdk" target="_blank" rel="noopener">View Resume</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="vision">
+      <div class="card">
+        <h2 class="section-title">Vision & Mission</h2>
+        <div class="two-col">
+          <div>
+            <h3>Vision</h3>
+            <p class="lead">To become a trusted and innovative engineering consultancy delivering reliable technical solutions that create safe, efficient, and sustainable projects.</p>
+            <p class="lead">We aim to be known for integrity, technical depth, and client-first execution.</p>
+          </div>
+          <div>
+            <h3>Mission</h3>
+            <ul class="pill-list">
+              <li>Provide high-quality BIM and engineering consultancy for real-world construction challenges.</li>
+              <li>Support clients with accurate drawings, coordinated models, and practical problem-solving.</li>
+              <li>Deliver projects on time while maintaining quality, transparency, and professional ethics.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="goals">
+      <div class="card">
+        <h2 class="section-title">Goals of the Company</h2>
+        <ul class="pill-list">
+          <li>Expand consulting services in structural BIM, MEP coordination, and precast detailing.</li>
+          <li>Build long-term partnerships with architects, contractors, and infrastructure clients.</li>
+          <li>Continuously adopt modern tools and standards to improve project quality and delivery speed.</li>
+          <li>Develop a strong reputation for dependable and result-oriented engineering support.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="ceo">
+      <div class="card">
+        <h2 class="section-title">About the CEO</h2>
+        <p class="lead"><strong>Name:</strong> Vinayak Madhukar Kadam (Founder & CEO).</p>
+        <p class="lead"><strong>Education:</strong> Bachelor of Civil Engineering, JSPM Narhe Technical Campus, Pune (2020–2023).</p>
+        <p class="lead"><strong>Ideology:</strong> “Engineering is service to society — every drawing should improve safety, clarity, and execution.”</p>
+        <p class="lead"><strong>Good thoughts (short):</strong> Stay humble. Keep learning. Deliver with quality. Earn trust through action.</p>
+        <p><strong>Experience (short):</strong> BIM Engineer with hands-on experience in structural and MEP modeling, clash coordination, precast shop drawings, and construction documentation aligned with industry standards.</p>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="card">
+        <h2 class="section-title">Detailed Professional Experience</h2>
+        <p class="lead">Role responsibilities and projects worked on across key assignments.</p>
+        <div class="exp-grid">
+          <article class="exp-item">
+            <h3>Revit Modeler — Precision Precast Solution, Pune</h3>
+            <span class="duration">September 2025 – Till Date</span>
+            <ul class="pill-list">
+              <li>Prepared and updated detailed drawings, sections, and elevations from design inputs.</li>
+              <li>Developed precast shop drawings with reinforcement and connection details.</li>
+              <li>Maintained quality checks, documentation control, and client revision management.</li>
+            </ul>
+          </article>
+
+          <article class="exp-item">
+            <h3>Senior Project Engineer — Noren TECH, Pune</h3>
+            <span class="duration">April 2024 – September 2025</span>
+            <ul class="pill-list">
+              <li>Managed coordinated 3D BIM models for structural and MEP systems using Revit.</li>
+              <li>Performed clash detection and resolution using Navisworks.</li>
+              <li>Prepared construction-ready plans, sections, elevations, and detail drawings.</li>
+            </ul>
+          </article>
+
+          <article class="exp-item">
+            <h3>BIM Professional Trainee — Novatr, Gurgaon</h3>
+            <span class="duration">October 2023 – April 2024</span>
+            <ul class="pill-list">
+              <li>Modeled structural and architectural BIM deliverables for Jakarta Metro Line project.</li>
+              <li>Created technical documentation aligned with ISO 19650 workflows.</li>
+              <li>Used Civil 3D, STAAD Pro, and CDE collaboration for model-based coordination.</li>
+            </ul>
+          </article>
+
+          <article class="exp-item">
+            <h3>Projects & Responsibilities</h3>
+            <span class="duration">End-to-End Support</span>
+            <ul class="pill-list">
+              <li>Model development, drawing extraction, interdisciplinary coordination, and QA checks.</li>
+              <li>Client communication for changes, approvals, and delivery milestones.</li>
+              <li>Support for planning, constructability review, and production documentation.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="image-grid">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80" alt="Construction site project supervision" />
+            <figcaption>Project supervision and execution support.</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1581092919535-7146ff9a3b88?auto=format&fit=crop&w=1200&q=80" alt="Engineering model coordination" />
+            <figcaption>Coordination across architecture, structure, and MEP disciplines.</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=80" alt="Infrastructure and engineering planning" />
+            <figcaption>BIM-led planning and documentation for infrastructure and building works.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="freelancing">
+      <div class="card">
+        <h2 class="section-title">Freelancing Experience</h2>
+        <p class="lead">Delivered short-term freelance assignments for drafting, BIM support, and project documentation.</p>
+        <ul class="pill-list">
+          <li>Prepared 2D/3D BIM models and coordinated drawings for residential and commercial requirements.</li>
+          <li>Assisted in quantity extraction, detailing updates, and model quality review for consultants.</li>
+          <li>Provided quick turnaround support for deadlines, revisions, and submission packages.</li>
+        </ul>
+
+        <div class="image-grid">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80" alt="Freelance engineering planning workspace" />
+            <figcaption>Freelance project planning and client delivery support.</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1523952578875-e6bb18b26645?auto=format&fit=crop&w=1200&q=80" alt="Team collaboration and consulting" />
+            <figcaption>Remote coordination and consulting for project milestones.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <h2 class="section-title" style="color: #fff;">Connect With Viyan Consulting Engineers</h2>
+        <p><strong>Address:</strong> Pune, Maharashtra, India</p>
+        <p><strong>Phone:</strong> <a href="tel:+919370441367">+91 9370441367</a></p>
+        <p><strong>Email:</strong> <a href="mailto:vinayak.mk@outlook.com">vinayak.mk@outlook.com</a></p>
+        <p><strong>Profile:</strong> <a href="https://www.linkedin.com/in/vinayakkadam26" target="_blank" rel="noopener">linkedin.com/in/vinayakkadam26</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    “Every challenge is an opportunity to build something stronger. Let’s engineer progress with purpose and positivity.”
+  </footer>
+</body>
+</html>
